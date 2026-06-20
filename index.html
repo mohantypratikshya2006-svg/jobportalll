@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevCareers Pro | Complete Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configure Tailwind to support class-driven dark mode manually
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 font-sans transition-colors duration-200">
+
+    <nav class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-100 dark:border-gray-700 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-8">
+                <a href="#" class="text-2xl font-bold text-blue-600 dark:text-blue-400" onclick="resetToHome()">DevCareers</a>
+                <div class="hidden md:flex space-x-4 text-sm font-medium">
+                    <button onclick="navigateTo('about')" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">About Us</button>
+                    <button onclick="navigateTo('faq')" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">FAQs</button>
+                    <button onclick="navigateTo('contact')" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Contact</button>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button id="themeToggleBtn" class="p-2 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-blue-600 transition">
+                    <i id="themeToggleIcon" class="fa-solid fa-moon"></i>
+                </button>
+                <div id="navAuthSection" class="flex items-center space-x-4"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="page-home" class="page-view">
+        
+        <header class="relative bg-cover bg-center bg-no-repeat py-24 px-4 text-center transition-all duration-300 shadow-inner overflow-hidden" 
+                style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop');">
+            
+            <div class="absolute inset-0 bg-blue-900/60 mix-blend-multiply dark:mix-blend-normal dark:bg-slate-950/80 transition-colors duration-300 pointer-events-none"></div>
+            
+            <div class="relative max-w-4xl mx-auto z-10">
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight text-white drop-shadow-md">
+                    Find Your Dream Tech Job
+                </h1>
+                <p class="text-blue-100 dark:text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-medium drop-shadow-sm">
+                    Discover thousands of opportunities in development, design, and product.
+                </p>
+                
+                <div class="max-w-3xl mx-auto bg-white dark:bg-gray-800 p-2.5 rounded-2xl shadow-2xl flex flex-col md:flex-row gap-2 border border-gray-100 dark:border-gray-700">
+                    <div class="flex items-center flex-1 px-3 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+                        <i class="fa-solid fa-magnifying-glass text-gray-400 mr-2"></i>
+                        <input type="text" id="searchInput" placeholder="Job title, keywords, or company..." class="w-full py-3 text-gray-800 dark:text-gray-100 bg-transparent focus:outline-none placeholder-gray-400 dark:placeholder-gray-500 text-sm">
+                    </div>
+                    <button id="searchBtn" class="bg-blue-600 text-white dark:bg-blue-500 px-8 py-3.5 rounded-xl font-bold hover:bg-blue-700 dark:hover:bg-blue-600 transition-all w-full md:w-auto shadow-md active:scale-95">Search</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <aside class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 h-fit space-y-6">
+                <div>
+                    <h3 class="text-md font-bold mb-4 tracking-wide uppercase text-gray-400 dark:text-gray-500 text-xs">Job Type Filters</h3>
+                    <div class="space-y-3" id="jobTypeFilters">
+                        <label class="flex items-center gap-3 cursor-pointer text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                            <input type="checkbox" value="Full-time" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-gray-300 dark:border-gray-600 dark:bg-gray-700"> Full-time
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                            <input type="checkbox" value="Part-time" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-gray-300 dark:border-gray-600 dark:bg-gray-700"> Part-time
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                            <input type="checkbox" value="Remote" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-gray-300 dark:border-gray-600 dark:bg-gray-700"> Remote
+                        </label>
+                    </div>
+                </div>
+            </aside>
+            <section class="lg:col-span-3">
+                <div class="flex justify-between items-center mb-6">
+                    <p class="text-gray-500 dark:text-gray-400 font-medium text-sm"><span id="jobCount" class="font-bold text-gray-800 dark:text-gray-200">0</span> positions found</p>
+                    <button id="clearFiltersBtn" class="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline hidden">Clear Filters</button>
+                </div>
+                <div id="jobListings" class="space-y-4"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="page-about" class="page-view hidden max-w-4xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold mb-4">About DevCareers</h2>
+        <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">Founded in 2026, DevCareers was engineered to remove complex friction from technical career matchmaking. Our system acts as an ultra-streamlined platform bringing worldwide corporate engineering managers and hungry development professionals into unified hubs instantly.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+                <h4 class="font-bold text-lg mb-2 text-blue-600 dark:text-blue-400">Our Vision</h4>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Make sourcing tech roles transparent and clear for both developers and hiring teams.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+                <h4 class="font-bold text-lg mb-2 text-green-600 dark:text-green-400">Global Reach</h4>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Connecting remote workforces with fast-growing tech ecosystems globally.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+                <h4 class="font-bold text-lg mb-2 text-purple-600 dark:text-purple-400">Secure Profiles</h4>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Protecting user candidate data vectors with client-verified authentication profiles.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-faq" class="page-view hidden max-w-3xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border dark:border-gray-700">
+                <h4 class="font-bold text-lg mb-2">Is running an account on DevCareers completely free?</h4>
+                <p class="text-gray-600 dark:text-gray-300">Yes! Candidates can securely view positions, bookmark resources, and submit direct hiring applications without paying any subscription fees.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border dark:border-gray-700">
+                <h4 class="font-bold text-lg mb-2">How do I register as an enterprise Recruiter?</h4>
+                <p class="text-gray-600 dark:text-gray-300">Click the Sign In link at the top, select 'Create Account', and configure your profile under the Recruiter designation field module.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border dark:border-gray-700">
+                <h4 class="font-bold text-lg mb-2">Where is application record submission stored?</h4>
+                <p class="text-gray-600 dark:text-gray-300">All data entries, posted items, and active tracking bookmarks are compiled directly into your local browser's persistent storage engine sandbox.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-contact" class="page-view hidden max-w-xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold mb-2 text-center">Contact Our Core Team</h2>
+        <p class="text-gray-500 text-center mb-8">Have optimization ideas or technical concerns? Drop us a query note below.</p>
+        <form class="space-y-4 bg-white dark:bg-gray-800 p-6 rounded-2xl border dark:border-gray-700 shadow-sm" onsubmit="event.preventDefault(); alert('Message sent successfully! Our administrative team will respond shortly.'); this.reset();">
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Your Full Name</label>
+                <input type="text" required class="w-full px-4 py-2 border dark:border-gray-600 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Email Connection Coordinate</label>
+                <input type="email" required class="w-full px-4 py-2 border dark:border-gray-600 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Query Message Description</label>
+                <textarea rows="4" required class="w-full px-4 py-2 border dark:border-gray-600 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg font-bold transition">Send Support Message</button>
+        </form>
+    </div>
+
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 py-8 mt-24">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm text-gray-500 dark:text-gray-400 space-y-4">
+            <div class="flex justify-center space-x-6">
+                <button onclick="navigateTo('about')" class="hover:text-blue-600">About</button>
+                <button onclick="navigateTo('faq')" class="hover:text-blue-600">FAQs</button>
+                <button onclick="navigateTo('contact')" class="hover:text-blue-600">Contact Support</button>
+            </div>
+            <p>© 2026 DevCareers Hub Network. All client operations secured locally.</p>
+        </div>
+    </footer>
+
+    <div id="authModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden p-4"><div class="bg-white dark:bg-gray-800 rounded-2xl max-w-md w-full p-6 md:p-8 relative shadow-2xl"><button onclick="closeModal('authModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl">&times;</button><div id="authModalContent" class="dark:text-gray-100"></div></div></div>
+    <div id="detailsModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden p-4"><div class="bg-white dark:bg-gray-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 relative shadow-2xl"><button onclick="closeModal('detailsModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl">&times;</button><div id="modalContent" class="dark:text-gray-100"></div></div></div>
+    <div id="postModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden p-4"><div class="bg-white dark:bg-gray-800 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 relative shadow-2xl"><button onclick="closeModal('postModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl">&times;</button><h2 class="text-2xl font-bold mb-6">Post a New Job Opportunity</h2><form id="jobForm" class="space-y-4"><div><label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Job Title*</label><input type="text" id="formTitle" required class="w-full px-4 py-2 border dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></div><div><label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Company Name*</label><input type="text" id="formCompany" required class="w-full px-4 py-2 border dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></div><div class="grid grid-cols-2 gap-4"><div><label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Job Type*</label><select id="formType" class="w-full px-4 py-2 border dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Remote">Remote</option></select></div><div><label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Salary Package*</label><input type="text" id="formSalary" placeholder="e.g. $90k - $110k" required class="w-full px-4 py-2 border dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></div></div><div><label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Location*</label><input type="text" id="formLocation" placeholder="e.g. Remote, or New York" required class="w-full px-4 py-2 border dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></div><div><label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Job Description*</label><textarea id="formDescription" rows="4" required class="w-full px-4 py-2 border dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea></div><button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition">Publish Job Listing</button></form></div></div>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
